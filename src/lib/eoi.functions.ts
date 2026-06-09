@@ -39,7 +39,7 @@ export const eoiSchema = z.object({
   ]),
   supplyTimeline: z.string().trim().max(50).optional(),
   expectedStartDate: z.string().trim().max(20).optional(),
-  additionalRequirements: z.array(z.string().max(60)).max(10).default([]),
+  additionalRequirements: z.array(z.string().max(60)).max(10),
   comments: z.string().trim().max(2000).optional(),
   declaration: z.literal(true, {
     errorMap: () => ({ message: "Please confirm the declaration" }),

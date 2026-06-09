@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -90,7 +90,7 @@ export function EoiForm() {
     control,
     formState: { errors, isSubmitting },
   } = useForm<EoiInput>({
-    resolver: zodResolver(eoiSchema),
+    resolver: zodResolver(eoiSchema) as unknown as Resolver<EoiInput>,
     defaultValues: {
       consumerCategory: undefined,
       procurementModel: undefined,
