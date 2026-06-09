@@ -14,7 +14,84 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      eoi_submissions: {
+        Row: {
+          additional_requirements: string[]
+          address: string
+          comments: string | null
+          company_name: string
+          connected_load_mw: number | null
+          consumer_category: string
+          contact_person: string
+          country: string
+          created_at: string
+          current_tariff: number | null
+          designation: string
+          email: string
+          expected_start_date: string | null
+          id: string
+          industry_type: string
+          lead_category: string
+          mobile: string
+          monthly_consumption_kwh: number | null
+          procurement_model: string
+          required_capacity_mw: number | null
+          state: string
+          supply_timeline: string | null
+          website: string | null
+        }
+        Insert: {
+          additional_requirements?: string[]
+          address: string
+          comments?: string | null
+          company_name: string
+          connected_load_mw?: number | null
+          consumer_category: string
+          contact_person: string
+          country: string
+          created_at?: string
+          current_tariff?: number | null
+          designation: string
+          email: string
+          expected_start_date?: string | null
+          id?: string
+          industry_type: string
+          lead_category?: string
+          mobile: string
+          monthly_consumption_kwh?: number | null
+          procurement_model: string
+          required_capacity_mw?: number | null
+          state: string
+          supply_timeline?: string | null
+          website?: string | null
+        }
+        Update: {
+          additional_requirements?: string[]
+          address?: string
+          comments?: string | null
+          company_name?: string
+          connected_load_mw?: number | null
+          consumer_category?: string
+          contact_person?: string
+          country?: string
+          created_at?: string
+          current_tariff?: number | null
+          designation?: string
+          email?: string
+          expected_start_date?: string | null
+          id?: string
+          industry_type?: string
+          lead_category?: string
+          mobile?: string
+          monthly_consumption_kwh?: number | null
+          procurement_model?: string
+          required_capacity_mw?: number | null
+          state?: string
+          supply_timeline?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
