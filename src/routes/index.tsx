@@ -173,6 +173,7 @@ function Index() {
           <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
             <a href="#about" className="transition-colors hover:text-foreground">About</a>
             <a href="#capacity" className="transition-colors hover:text-foreground">Capacity</a>
+            <Link to="/layout" className="transition-colors hover:text-foreground">Layout Plan</Link>
             <a href="#why" className="transition-colors hover:text-foreground">Why Us</a>
             <a href="#contact" className="transition-colors hover:text-foreground">Contact</a>
           </nav>
@@ -313,7 +314,7 @@ function Index() {
                 </span>
                 <div>
                   <h3 className="font-display text-xl font-bold">Retail Solar Park</h3>
-                  <p className="font-display text-2xl font-extrabold text-primary">100 MW</p>
+                  <p className="font-display text-2xl font-extrabold text-primary">80 MW</p>
                 </div>
               </div>
               <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Designed for</p>
