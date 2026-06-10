@@ -418,9 +418,9 @@ function Index() {
               <Globe2 className="h-6 w-6 text-primary" />
               <h3 className="mt-3 font-display font-bold">Website</h3>
               <p className="mt-1 text-sm text-muted-foreground">www.unitesolarpark.com</p>
-              <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-                <Phone className="h-4 w-4 text-primary" /> +91 XXXXXXXXXX
-              </p>
+              <a href="tel:+919667660773" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+                <Phone className="h-4 w-4 text-primary" /> +91 96676 60773
+              </a>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 shadow-card-soft">
               <Mail className="h-6 w-6 text-primary" />
