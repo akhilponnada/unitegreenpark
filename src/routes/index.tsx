@@ -151,6 +151,39 @@ const whoCanApply = [
   "Large Power Consumers",
 ];
 
+// Royalty-free Unsplash imagery (free to use under the Unsplash License)
+const UNSPLASH = {
+  industrial:
+    "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80",
+  retail:
+    "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1600&q=80",
+  panels:
+    "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1600&q=80",
+  grid:
+    "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=80",
+  factory:
+    "https://images.unsplash.com/photo-1518365050014-70fe7232897f?auto=format&fit=crop&w=1200&q=80",
+  datacenter:
+    "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+  warehouse:
+    "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80",
+  hospital:
+    "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80",
+  campus:
+    "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80",
+  city:
+    "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=80",
+};
+
+const gallery = [
+  { src: UNSPLASH.factory, label: "Manufacturing" },
+  { src: UNSPLASH.datacenter, label: "Data Centers" },
+  { src: UNSPLASH.warehouse, label: "Warehousing" },
+  { src: UNSPLASH.hospital, label: "Healthcare" },
+  { src: UNSPLASH.campus, label: "Institutions" },
+  { src: UNSPLASH.city, label: "Commercial" },
+];
+
 function Index() {
   return (
     <div className="min-h-screen bg-background">
@@ -287,47 +320,101 @@ function Index() {
             <h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">200 MW Across Two Dedicated Parks</h2>
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-8 shadow-card-soft">
-              <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-brand text-primary-foreground">
-                  <Factory className="h-6 w-6" />
+            <div className="group overflow-hidden rounded-2xl border border-border bg-card shadow-card-soft transition-transform hover:-translate-y-1">
+              <div className="relative h-48 overflow-hidden">
+                <img src={UNSPLASH.industrial} alt="Industrial solar park" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+                <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary backdrop-blur">
+                  <Factory className="h-3.5 w-3.5" /> Industrial
                 </span>
-                <div>
+              </div>
+              <div className="p-8 pt-6">
+                <div className="flex items-baseline gap-3">
                   <h3 className="font-display text-xl font-bold">Industrial Solar Park</h3>
-                  <p className="font-display text-2xl font-extrabold text-primary">120 MW</p>
+                  <p className="font-display text-3xl font-extrabold text-primary">120 MW</p>
                 </div>
+                <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Designed for</p>
+                <ul className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+                  {industrialUsers.map((u) => (
+                    <li key={u} className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                      {u}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Designed for</p>
-              <ul className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
-                {industrialUsers.map((u) => (
-                  <li key={u} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                    {u}
-                  </li>
-                ))}
-              </ul>
             </div>
-            <div className="rounded-2xl border border-border bg-card p-8 shadow-card-soft">
-              <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-energy text-energy-foreground">
-                  <Building2 className="h-6 w-6" />
+            <div className="group overflow-hidden rounded-2xl border border-border bg-card shadow-card-soft transition-transform hover:-translate-y-1">
+              <div className="relative h-48 overflow-hidden">
+                <img src={UNSPLASH.retail} alt="Commercial buildings using solar" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+                <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary backdrop-blur">
+                  <Building2 className="h-3.5 w-3.5" /> Retail
                 </span>
-                <div>
-                  <h3 className="font-display text-xl font-bold">Retail Solar Park</h3>
-                  <p className="font-display text-2xl font-extrabold text-primary">80 MW</p>
-                </div>
               </div>
-              <p className="mt-5 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Designed for</p>
-              <ul className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
-                {retailUsers.map((u) => (
-                  <li key={u} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                    {u}
-                  </li>
-                ))}
-              </ul>
+              <div className="p-8 pt-6">
+                <div className="flex items-baseline gap-3">
+                  <h3 className="font-display text-xl font-bold">Retail Solar Park</h3>
+                  <p className="font-display text-3xl font-extrabold text-primary">80 MW</p>
+                </div>
+                <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Designed for</p>
+                <ul className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+                  {retailUsers.map((u) => (
+                    <li key={u} className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                      {u}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Impact Stats */}
+      <section className="relative overflow-hidden py-20">
+        <img src={UNSPLASH.panels} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+        <div className="absolute inset-0 bg-gradient-hero" />
+        <div className="container relative mx-auto px-4">
+          <div className="grid gap-8 text-center text-primary-foreground sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { v: "200", u: "MW", l: "Total Capacity" },
+              { v: "1000+", u: "Acres", l: "Solar Park Land" },
+              { v: "350K+", u: "tCO₂/yr", l: "Carbon Offset" },
+              { v: "25", u: "Years", l: "PPA Horizon" },
+            ].map((s) => (
+              <div key={s.l} className="rounded-2xl border border-primary-foreground/20 bg-primary-foreground/5 p-6 backdrop-blur-md">
+                <p className="font-display text-4xl font-extrabold md:text-5xl">
+                  <span className="bg-gradient-energy bg-clip-text text-transparent">{s.v}</span>
+                  <span className="ml-1 text-base font-semibold text-primary-foreground/80">{s.u}</span>
+                </p>
+                <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-primary-foreground/75">{s.l}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Industries Gallery */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Industries We Power</p>
+          <h2 className="mt-3 font-display text-3xl font-bold md:text-4xl">Clean Energy For Every Sector</h2>
+        </div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {gallery.map((g) => (
+            <div key={g.label} className="group relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <img src={g.src} alt={g.label} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <p className="font-display text-lg font-bold text-white">{g.label}</p>
+                <span className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-white/85">
+                  <Sun className="h-3.5 w-3.5" /> Solar Powered
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -418,9 +505,9 @@ function Index() {
               <Globe2 className="h-6 w-6 text-primary" />
               <h3 className="mt-3 font-display font-bold">Website</h3>
               <p className="mt-1 text-sm text-muted-foreground">www.unitesolarpark.com</p>
-              <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-                <Phone className="h-4 w-4 text-primary" /> +91 XXXXXXXXXX
-              </p>
+              <a href="tel:+919667660773" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+                <Phone className="h-4 w-4 text-primary" /> +91 96676 60773
+              </a>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 shadow-card-soft">
               <Mail className="h-6 w-6 text-primary" />
