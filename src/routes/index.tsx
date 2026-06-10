@@ -151,6 +151,39 @@ const whoCanApply = [
   "Large Power Consumers",
 ];
 
+// Royalty-free Unsplash imagery (free to use under the Unsplash License)
+const UNSPLASH = {
+  industrial:
+    "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80",
+  retail:
+    "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1600&q=80",
+  panels:
+    "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1600&q=80",
+  grid:
+    "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=80",
+  factory:
+    "https://images.unsplash.com/photo-1518365050014-70fe7232897f?auto=format&fit=crop&w=1200&q=80",
+  datacenter:
+    "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+  warehouse:
+    "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80",
+  hospital:
+    "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80",
+  campus:
+    "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80",
+  city:
+    "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1200&q=80",
+};
+
+const gallery = [
+  { src: UNSPLASH.factory, label: "Manufacturing" },
+  { src: UNSPLASH.datacenter, label: "Data Centers" },
+  { src: UNSPLASH.warehouse, label: "Warehousing" },
+  { src: UNSPLASH.hospital, label: "Healthcare" },
+  { src: UNSPLASH.campus, label: "Institutions" },
+  { src: UNSPLASH.city, label: "Commercial" },
+];
+
 function Index() {
   return (
     <div className="min-h-screen bg-background">
