@@ -265,7 +265,7 @@ function Index() {
               </a>
             </Button>
             <Button asChild size="xl" variant="heroOutline">
-              <a href="mailto:info@unitesolarpark.com?subject=Project%20Brochure%20Request">
+              <a href="mailto:info@unitegreenpark.com?subject=Project%20Brochure%20Request">
                 Download Project Brochure
               </a>
             </Button>
@@ -504,7 +504,7 @@ function Index() {
             <div className="rounded-2xl border border-border bg-card p-6 shadow-card-soft">
               <Globe2 className="h-6 w-6 text-primary" />
               <h3 className="mt-3 font-display font-bold">Website</h3>
-              <p className="mt-1 text-sm text-muted-foreground">www.unitesolarpark.com</p>
+              <p className="mt-1 text-sm text-muted-foreground">www.unitegreenpark.com</p>
               <a href="tel:+919667660773" className="mt-3 flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
                 <Phone className="h-4 w-4 text-primary" /> +91 96676 60773
               </a>
@@ -513,20 +513,20 @@ function Index() {
               <Mail className="h-6 w-6 text-primary" />
               <h3 className="mt-3 font-display font-bold">General Enquiries</h3>
               <a
-                href="mailto:info@unitesolarpark.com"
+                href="mailto:info@unitegreenpark.com"
                 className="mt-1 block text-sm text-primary hover:underline"
               >
-                info@unitesolarpark.com
+                info@unitegreenpark.com
               </a>
             </div>
             <div className="rounded-2xl border border-border bg-card p-6 shadow-card-soft">
               <Mail className="h-6 w-6 text-primary" />
               <h3 className="mt-3 font-display font-bold">Business Development</h3>
               <a
-                href="mailto:projects@unitesolarpark.com"
+                href="mailto:projects@unitegreenpark.com"
                 className="mt-1 block text-sm text-primary hover:underline"
               >
-                projects@unitesolarpark.com
+                projects@unitegreenpark.com
               </a>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://id-preview--de5a72d8-6939-4fc0-a1c9-216e1bd5d000.lovable.app";
+const BASE_URL = "https://unitegreenpark.com";
 
 interface SitemapEntry {
   path: string;
