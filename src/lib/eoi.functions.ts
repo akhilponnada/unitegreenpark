@@ -277,3 +277,41 @@ export const submitEoi = createServerFn({ method: "POST" })
     return { success: true, leadCategory };
   });
 
+export const verifyAdminPassword = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({ password: z.string() }).parse(data))
+  .handler(async ({ data }) => {
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    if (!adminPassword) {
+      console.error("ADMIN_PASSWORD environment variable is not defined on the server.");
+      throw new Error("Admin authentication is currently misconfigured.");
+    }
+    if (data.password !== adminPassword) {
+      throw new Error("Incorrect password. Please try again.");
+    }
+    return { success: true };
+  });
+
+export const getAdminSubmissions = createServerFn({ method: "GET" })
+  .inputValidator((data: unknown) => z.object({ password: z.string() }).parse(data))
+  .handler(async ({ data }) => {
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    if (!adminPassword) {
+      console.error("ADMIN_PASSWORD environment variable is not defined on the server.");
+      throw new Error("Admin authentication is currently misconfigured.");
+    }
+    if (data.password !== adminPassword) {
+      throw new Error("Unauthorized: Invalid admin credentials.");
+    }
+
+    const { data: submissions, error } = await supabaseAdmin
+      .from("eoi_submissions")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Error fetching EOI submissions for admin:", error);
+      throw new Error("Failed to load submissions from the database.");
+    }
+
+    return submissions;
+  });
