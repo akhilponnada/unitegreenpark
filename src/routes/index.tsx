@@ -23,8 +23,9 @@ import {
 import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
 import { EoiForm } from "@/components/eoi/EoiForm";
-import logo from "@/assets/unite-logo.png";
 import heroImage from "@/assets/hero-solar.jpg";
+import greenparkLogo from "@/assets/unitegreenpark-logo.png";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -193,15 +194,7 @@ function Index() {
       <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <a href="#" className="flex items-center gap-2.5">
-            <img src={logo} alt="Unite Renewable Energy Park logo" className="h-11 w-11 object-contain" width={44} height={44} />
-            <div className="leading-tight">
-              <span className="block font-display text-sm font-bold tracking-wide text-foreground">
-                UNITE
-              </span>
-              <span className="block text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                Renewable Energy Park
-              </span>
-            </div>
+            <img src={greenparkLogo} alt="Unite Renewable Energy Park logo" className="h-11 w-auto object-contain" width={44} height={44} />
           </a>
           <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
             <a href="#about" className="transition-colors hover:text-foreground">About</a>
@@ -537,12 +530,13 @@ function Index() {
       <footer className="bg-deep py-12 text-deep-foreground">
         <div className="container mx-auto px-4 text-center">
           <img
-            src={logo}
+            src={greenparkLogo}
             alt="Unite Renewable Energy Park"
-            className="mx-auto h-20 w-20 object-contain"
+            className="mx-auto h-20 w-auto object-contain"
             loading="lazy"
             width={80}
             height={80}
+            style={{ filter: "brightness(0) invert(1)" }}
           />
           <p className="mt-4 font-display text-lg font-semibold">
             Powering Industries. Enabling Sustainability. Creating India's Renewable Future.
