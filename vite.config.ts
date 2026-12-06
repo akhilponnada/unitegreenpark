@@ -13,6 +13,22 @@ export default defineConfig({
     server: { entry: "server" },
   },
   nitro: {
-    preset: "vercel",
+    // Cloudflare Workers. Nitro generates the wrangler config (.output/server/wrangler.json) from this,
+    // so `npx wrangler deploy` after `vite build` deploys exactly what is declared here.
+    preset: "cloudflare-module",
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
+      wrangler: {
+        name: "unitegreenpark",
+        compatibility_date: "2026-12-01",
+        observability: { enabled: true },
+        workers_dev: true,
+        preview_urls: false,
+        // Cloudflare Email Sending (replaces SMTP): admin notification + submitter confirmation
+        send_email: [{ name: "EMAIL" }],
+        routes: [{ pattern: "eoi.unitegreenpark.com", custom_domain: true }],
+      },
+    },
   },
 });

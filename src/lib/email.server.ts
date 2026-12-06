@@ -1,18 +1,9 @@
-import nodemailer from "nodemailer";
+// Email via Cloudflare Email Sending (the Worker's `EMAIL` send_email binding).
+// Replaces the Hostinger SMTP transport, which Cloudflare Workers cannot reach.
 
-// SMTP transporter using environment variables
-// Note: secure: true is used for port 465, while secure: false (with STARTTLS) is used for port 587.
-const isSecure = process.env.SMTP_PORT === "465" || process.env.SMTP_SECURE === "true";
-
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT || 465),
-  secure: isSecure,
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
-  },
-});
+type EmailBinding = {
+  send(message: { from: string | { email: string; name?: string }; to: string; replyTo?: string; subject: string; html: string }): Promise<unknown>;
+};
 
 interface SendEmailOptions {
   to: string;
@@ -22,23 +13,21 @@ interface SendEmailOptions {
 }
 
 export async function sendEmail({ to, subject, html, replyTo }: SendEmailOptions) {
-  const from = process.env.SMTP_FROM || process.env.SMTP_USER;
-  
-  if (!from || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    console.warn("[Email Server] SMTP credentials are not fully configured. Skipping mail send.");
-    return { success: false, reason: "SMTP credentials not configured" };
+  // Resolved at runtime inside the Worker only; the bundler must not try to resolve it.
+  const mod = "cloudflare:workers";
+  const { env } = (await import(/* @vite-ignore */ mod)) as { env: { EMAIL?: EmailBinding } };
+  const binding = env.EMAIL;
+  // SMTP_FROM may be "Name <address>"; the binding takes { name, email }.
+  const raw = process.env.SMTP_FROM || "noreply@unitegreenpark.com";
+  const m = raw.match(/^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/);
+  const from = m ? { name: m[1].trim() || undefined, email: m[2].trim() } : { email: raw.trim() };
+  if (!binding) {
+    console.warn("[Email Server] EMAIL binding is not configured. Skipping mail send.");
+    return { success: false, reason: "EMAIL binding not configured" };
   }
-
   try {
-    const info = await transporter.sendMail({
-      from,
-      to,
-      subject,
-      html,
-      replyTo,
-    });
-    console.log("[Email Server] Email sent successfully:", info.messageId);
-    return { success: true, messageId: info.messageId };
+    await binding.send({ from, to, subject, html, replyTo });
+    return { success: true };
   } catch (error) {
     console.error("[Email Server] Error sending email:", error);
     throw error;
